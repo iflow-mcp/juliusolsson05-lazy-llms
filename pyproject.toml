@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_juliusolsson05-lazy-llms"
+version = "0.1.0"
+description = "LLM-Native Project Management MCP Server - A comprehensive project management system designed for LLM agents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "Juliusolsson05" }
+]
+keywords = ["mcp", "model-context-protocol", "project-management", "llm", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.7.0",
+    "peewee>=3.17.0",
+    "python-slugify>=8.0.4",
+    "pyyaml>=6.0.2",
+    "python-dateutil>=2.8.2",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+lazy-llms-mcp = "mcp.src.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Juliusolsson05/lazy-llms"
+Repository = "https://github.com/Juliusolsson05/lazy-llms"
+Issues = "https://github.com/Juliusolsson05/lazy-llms/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["mcp"]
